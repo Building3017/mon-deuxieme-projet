@@ -1,0 +1,125 @@
+---
+/**
+ * Hero — section d'accueil (Figma : hero).
+ *
+ * Colonne en space-between, padding page-margin, 100vh (min 700 px) :
+ *   hero_header (Header)  — en haut
+ *   hero_portrait         — au milieu
+ *   hero_footer           — en bas : taglines (citation / rôle) + CHARBONNIER
+ *
+ * Comme dans Figma, hero_header et hero_footer se partagent l'espace restant
+ * à parts égales : le portrait reste centré verticalement.
+ */
+import Header from "./Header.astro";
+---
+
+<section class="hero">
+	<div class="hero__header">
+		<Header />
+	</div>
+
+	<div class="hero__portrait">
+		<img
+			class="hero__portrait-img"
+			src="/images/portrait-1016.webp"
+			srcset="/images/portrait-508.webp 508w, /images/portrait-1016.webp 1016w"
+			sizes="clamp(338.62px, 26.455vw, 507.94px)"
+			width="1016"
+			height="762"
+			alt="Portrait en noir et blanc d'Eric Charbonnier, assis, lunettes et veste sombre, les mains jointes."
+		/>
+	</div>
+
+	<div class="hero__footer">
+		<div class="hero__taglines text-hero-quote-role">
+			<p class="hero__quote">
+				“ Parce que votre présence digitale peut<br />changer la perception de votre business. ”
+			</p>
+			<p class="hero__role">
+				Créatif pluridisciplinaire spécialisé en<br /><span class="hero__role-accent"
+					>Web Design &amp; Développement Web</span
+				>
+			</p>
+		</div>
+
+		<div class="hero__name-wrap">
+			<h1 class="hero__name text-display-hero">CHARBONNIER</h1>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* hero : 100vh (min 700 px), padding page-margin, colonne space-between */
+	.hero {
+		box-sizing: border-box;
+		height: 100vh;
+		min-height: 700px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: var(--page-margin);
+		color: var(--text);
+	}
+
+	/* hero_header : prend sa part de l'espace (Figma : FILL), contenu en haut */
+	.hero__header {
+		flex: 1 1 0;
+	}
+
+	/* hero_portrait : portrait centré horizontalement */
+	.hero__portrait {
+		flex: none;
+		display: flex;
+		justify-content: center;
+	}
+
+	/* Largeur proportionnelle à l'écran : 400 px à 1512 px (26.455vw),
+	   min = taille à 1280 px (338.62 px), max = taille à 1920 px (507.94 px).
+	   Ratio Figma 400 × 300 conservé. */
+	.hero__portrait-img {
+		display: block;
+		width: clamp(338.62px, 26.455vw, 507.94px);
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	/* hero_footer : prend sa part de l'espace, contenu calé en bas, gap space-24 */
+	.hero__footer {
+		flex: 1 1 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: var(--space-24);
+		min-width: 0;
+	}
+
+	/* hero_taglines : citation à gauche, rôle à droite, padding space-12 / space-0 */
+	.hero__taglines {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		padding: var(--space-12) var(--space-0);
+	}
+
+	.hero__quote,
+	.hero__role {
+		margin: var(--space-0);
+	}
+
+	.hero__role-accent {
+		color: var(--accent);
+	}
+
+	/* hero_name_wrap : conteneur de référence pour la taille fluide (cqw) */
+	.hero__name-wrap {
+		container-type: inline-size;
+		display: flex;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.hero__name {
+		margin: var(--space-0);
+	}
+</style>

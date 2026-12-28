@@ -33,7 +33,14 @@ Astro. Composants dans src/components, polices dans public/fonts (WOFF2).
 - Remplit toute la largeur du conteneur, ne passe jamais à la ligne.
 
 ## Portrait
-- Centré horizontalement, taille fixe telle que dans Figma. [à confirmer]
+- Centré horizontalement, recadré comme dans Figma (ratio 4:3, 400 × 300 à 1512 px).
+- Source : public/images/portrait.JPG, convertie en WebP (portrait-508.webp et
+  portrait-1016.webp pour les écrans haute densité), avec un texte alternatif.
+- Largeur proportionnelle à l'écran, même proportion que dans Figma à 1512 px :
+  400 / 1512 = 26.455vw.
+- Minimum : sa taille à 1280 px (338.62 px). Maximum : sa taille à 1920 px
+  (507.94 px). La hauteur suit (proportions conservées).
+  CSS : width: clamp(338.62px, 26.455vw, 507.94px); aspect-ratio: 4 / 3;
 
 ## Interactions
 
@@ -53,8 +60,10 @@ Au survol, le texte sort par le haut et une copie identique entre par le bas.
 - Destination : aucune pour l'instant (volontaire)
 
 ## Contenu dynamique
-- « Paris, UTC+1 - 16:54 » : heure de Paris en direct. [à confirmer]
-- E-mail : lien mailto. [à confirmer]
+- « Paris, UTC+1 - 16:54 » : heure de Paris en direct (fuseau Europe/Paris),
+  mise à jour automatiquement à chaque changement de minute, sans recharger
+  la page. Le décalage suit l'heure d'été (UTC+1 l'hiver, UTC+2 l'été).
+- E-mail : simple texte, non cliquable (pas de lien mailto).
 
 ## Méthode de travail
 Construire dans cet ordre, et valider chaque étape avant la suivante :

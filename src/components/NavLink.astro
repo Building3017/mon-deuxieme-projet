@@ -1,0 +1,31 @@
+---
+/**
+ * NavLink — lien de navigation (nav-link dans Figma).
+ * Style Nav/Link, couleur text, effet TextRoll au survol / focus.
+ *
+ * Usage : <NavLink text="Services" />  ou  <NavLink text="Services" href="/services" />
+ * Sans href, le lien n'a pas de destination (lien « réservé », non cliquable).
+ */
+import TextRoll from "./TextRoll.astro";
+
+interface Props {
+	text: string;
+	href?: string;
+	class?: string;
+}
+
+const { text, href, class: className } = Astro.props;
+---
+
+<a href={href} class:list={["nav-link", className]}>
+	<TextRoll text={text} class="text-nav-link" />
+</a>
+
+<style>
+	.nav-link {
+		display: inline-block;
+		color: var(--text);
+		text-decoration: none;
+		cursor: pointer;
+	}
+</style>
