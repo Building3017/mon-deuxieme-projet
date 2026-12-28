@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Fondations — valeurs issues de Figma (fichier « Portfolio », frame 35:7)
+   Noms des variables CSS = noms exacts des variables Figma.
+   ========================================================================== */
+
+/* --- Polices (public/fonts) --------------------------------------------- */
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Variables Figma ----------------------------------------------------- */
+
+:root {
+  /* Collection « Couleurs » — couleurs de base (ne pas utiliser directement) */
+  --White: #ffffff;
+  --Red: #be3c3c;
+  --Grey: #ececec;
+  --Black: #000000;
+  --Red-Dark: #a13333;
+
+  /* Collection « Couleurs » — rôles */
+  --bg-page: var(--White);
+  --text: var(--Black);
+  --accent: var(--Red);
+  --on-accent: var(--White);
+  --nav-bg: var(--Grey);
+  --accent-hover: var(--Red-Dark);
+
+  /* Collection « Espacements » */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --radius-sm: 4px;
+  --page-margin: var(--space-12);
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+}
+
+/* --- Styles de texte Figma ----------------------------------------------- */
+
+/* Figma : Nav/Link */
+.text-nav-link {
+  font-family: "Inter", sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.21;
+  letter-spacing: 0;
+}
+
+/* Figma : Header/Meta */
+.text-header-meta {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 1.21;
+  letter-spacing: 0;
+}
+
+/* Figma : Hero_quote/role */
+.text-hero-quote-role {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.21;
+  letter-spacing: 0;
+}
+
+/* Figma : display/hero (Clash Display Semibold, 201px à 1512px, interligne 80 %)
+   Taille fluide (DESIGN_SYSTEM.md) : 13.47cqw de la largeur du conteneur
+   hero_name_wrap, qui doit porter container-type: inline-size.
+   Bornes : 135px minimum, 342px maximum. Jamais de retour à la ligne. */
+.text-display-hero {
+  font-family: "Clash Display", sans-serif;
+  font-weight: 600;
+  font-size: clamp(135px, 13.47cqw, 342px);
+  line-height: 0.8;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Figma : button/label */
+.text-button-label {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.21;
+  letter-spacing: 0;
+}
