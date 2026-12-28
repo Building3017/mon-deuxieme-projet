@@ -1,0 +1,127 @@
+---
+/**
+ * TextRoll — effet « text roll » (DESIGN_SYSTEM.md › Interactions).
+ *
+ * Au survol, chaque lettre sort par le haut et une copie identique entre par
+ * le bas, en décalé (20 ms par lettre). Au retrait, l'effet se joue à l'envers
+ * (la dernière lettre repart en premier).
+ *
+ * Déclenchement : survol du TextRoll lui-même, ou survol / focus clavier du
+ * lien, du bouton ou de l'élément .text-roll-trigger qui le contient.
+ *
+ * Usage : <TextRoll text="Services" class="text-nav-link" />
+ */
+interface Props {
+	text: string;
+	class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const chars = Array.from(text);
+const last = chars.length - 1;
+---
+
+<span class:list={["text-roll", className]}>
+	<span class="text-roll__sr">{text}</span>
+	<span class="text-roll__visual" aria-hidden="true">
+		{
+			chars.map((char, i) => (
+				<span class="text-roll__char" style={`--i: ${i}; --ri: ${last - i};`}>
+					<span class="text-roll__copy text-roll__copy--out">{char}</span>
+					<span class="text-roll__copy text-roll__copy--in">{char}</span>
+				</span>
+			))
+		}
+	</span>
+</span>
+
+<style>
+	.text-roll {
+		--text-roll-duration: 400ms;
+		--text-roll-stagger: 20ms;
+		--text-roll-ease: cubic-bezier(0.76, 0, 0.24, 1);
+		--text-roll-rotate: 30deg;
+
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	/* Texte lu une seule fois par les lecteurs d'écran */
+	.text-roll__sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.text-roll__visual {
+		display: inline-block;
+	}
+
+	/* Une lettre = un conteneur en overflow hidden, de la taille de la lettre */
+	.text-roll__char {
+		position: relative;
+		display: inline-block;
+		overflow: hidden;
+		white-space: pre;
+		vertical-align: top;
+		perspective: 600px;
+	}
+
+	.text-roll__copy {
+		display: inline-block;
+		backface-visibility: hidden;
+		transition: transform var(--text-roll-duration) var(--text-roll-ease);
+		/* Retrait de la souris : ordre inversé (dernière lettre d'abord) */
+		transition-delay: calc(var(--ri) * var(--text-roll-stagger));
+	}
+
+	.text-roll__copy--out {
+		transform: translateY(0) rotateX(0deg);
+		transform-origin: 50% 100%;
+	}
+
+	.text-roll__copy--in {
+		position: absolute;
+		inset: 0;
+		transform: translateY(100%) rotateX(calc(-1 * var(--text-roll-rotate)));
+		transform-origin: 50% 0%;
+	}
+
+	/* Survol : ordre normal (première lettre d'abord) */
+	.text-roll:hover .text-roll__copy,
+	:global(a:hover, button:hover, .text-roll-trigger:hover, a:focus-visible, button:focus-visible, .text-roll-trigger:focus-visible)
+		.text-roll__copy {
+		transition-delay: calc(var(--i) * var(--text-roll-stagger));
+	}
+
+	.text-roll:hover .text-roll__copy--out,
+	:global(a:hover, button:hover, .text-roll-trigger:hover, a:focus-visible, button:focus-visible, .text-roll-trigger:focus-visible)
+		.text-roll__copy--out {
+		transform: translateY(-100%) rotateX(var(--text-roll-rotate));
+	}
+
+	.text-roll:hover .text-roll__copy--in,
+	:global(a:hover, button:hover, .text-roll-trigger:hover, a:focus-visible, button:focus-visible, .text-roll-trigger:focus-visible)
+		.text-roll__copy--in {
+		transform: translateY(0) rotateX(0deg);
+	}
+
+	/* Aucun effet si l'utilisateur préfère réduire les animations */
+	@media (prefers-reduced-motion: reduce) {
+		.text-roll .text-roll__copy {
+			transition: none;
+		}
+		.text-roll .text-roll__copy--out {
+			transform: none !important;
+		}
+		.text-roll .text-roll__copy--in {
+			display: none;
+		}
+	}
+</style>
