@@ -1,0 +1,61 @@
+---
+/**
+ * Button — bouton CTA « Appel Découverte » (nav-cta dans Figma, nœud 145:90).
+ * Pas de destination pour l'instant (volontaire, cf. DESIGN_SYSTEM.md).
+ *
+ * Usage : <Button />  ou  <Button label="Autre texte" />
+ */
+import TextRoll from "./TextRoll.astro";
+
+interface Props {
+	label?: string;
+	avatarSrc?: string;
+	class?: string;
+}
+
+const {
+	label = "Appel Découverte",
+	avatarSrc = "/images/cta-avatar.png",
+	class: className,
+} = Astro.props;
+---
+
+<button type="button" class:list={["nav-cta", className]}>
+	<img class="nav-cta__avatar" src={avatarSrc} alt="" width="40" height="40" />
+	<TextRoll text={label} class="text-button-label" />
+</button>
+
+<style>
+	.nav-cta {
+		/* Dimensions Figma (taille fixe, sans variable correspondante) */
+		box-sizing: border-box;
+		width: 220px;
+		height: 60px;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 10px; /* gap Figma : 10, aucune variable */
+		padding: var(--space-12);
+		border: 0;
+		border-radius: var(--radius-sm);
+
+		background-color: var(--accent);
+		color: var(--on-accent);
+		cursor: pointer;
+		transition: background-color 300ms;
+	}
+
+	.nav-cta:hover {
+		background-color: var(--accent-hover);
+	}
+
+	.nav-cta__avatar {
+		display: block;
+		flex: none;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--radius-sm);
+		object-fit: cover;
+	}
+</style>

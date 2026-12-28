@@ -1,22 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TextRoll from "../components/TextRoll.astro";
+import Button from "../components/Button.astro";
 ---
 
-<!-- Page de test temporaire (étape 2 : TextRoll). À remplacer par la section Hero. -->
+<!-- Page de test temporaire (étape 3 : Button). À remplacer par la section Hero. -->
 <BaseLayout>
 	<main class="specimen">
-		<TextRoll text="Services" class="text-nav-link" />
-		<TextRoll text="Appel Découverte" class="text-button-label" />
+		<Button />
 	</main>
 </BaseLayout>
 
 <style>
 	.specimen {
 		padding: var(--page-margin);
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-24);
 	}
 </style>
